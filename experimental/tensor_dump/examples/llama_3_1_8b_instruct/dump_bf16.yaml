@@ -1,0 +1,23 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the BSD-style license found in the
+# LICENSE file in the root directory of this source tree.
+
+# Records the input, weight and output of the first decoder layer's linear
+# layers, and the input and output of every other linear layer. No tensor is
+# quantized, so the model computes exactly what the no_quant recipe computes.
+# Attention layers are selected with QUANT_SUITE_TENSOR_DUMP_ATTENTION, not
+# here. See ../../README.md for the launch command and the environment
+# variables.
+
+linear_recipe:
+  '^model\.layers\.0\.':
+    activation:
+      type: dump
+      tensors: [input, weight, output]
+  '.*':
+    activation:
+      type: dump
+      tensors: [input, output]
